@@ -127,3 +127,5 @@ Public registration creates only `USER` accounts. Administrator creation is cont
 ## Security notes
 
 Passwords are stored as BCrypt hashes. CSRF protection is enabled for form posts. Quiz answers and scores are validated and evaluated by backend services. Correct answers are not part of pre-submission views. Detailed results are restricted to their owner and administrators.
+
+- Site-wide light/dark mode toggle with the preference saved in the browser. (Trying to fix this)
