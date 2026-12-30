@@ -39,7 +39,7 @@ The application uses Spring MVC controllers, request/view DTOs, service interfac
 - Maven 3.9.16 (or the included wrapper, configured for Maven 3.9.10)
 - MySQL 8.0.16+ (the migration uses enforced check constraints) and an independently created `quizarena_db` schema
 
-Never point QuizArena at a food-ordering database. The application does not create or reset databases.
+The application does not create or reset databases.
 
 ## Configuration
 
@@ -74,7 +74,7 @@ notepad .env
 mvnw.cmd spring-boot:run
 ```
 
-The default local URL is `http://localhost:8083`. For HTTPS deployments, set `SESSION_COOKIE_SECURE=true`; keep database/admin secrets in the deployment secret store. On first startup Flyway applies the QuizArena migration to `quizarena_db`. Never point these variables to the LunchApp database.
+The default local URL is `http://localhost:8083`. For HTTPS deployments, set `SESSION_COOKIE_SECURE=true`; keep database/admin secrets in the deployment secret store. On first startup Flyway applies the QuizArena migration to `quizarena_db`. 
 
 ## Tests
 
