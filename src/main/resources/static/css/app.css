@@ -1,0 +1,22 @@
+:root {
+  color-scheme: light;
+  --ink: #17233c;
+  --muted: #64748b;
+  --brand: #5b5ce2;
+  --surface: #ffffff;
+  --canvas: #f3f5fb;
+}
+body { background: var(--canvas); color: var(--ink); font-family: Inter, "Segoe UI", sans-serif; }
+.navbar-brand { font-weight: 800; letter-spacing: -.03em; }
+.app-shell { min-height: 100vh; }
+.sidebar { background: #19233d; color: #d7dded; min-height: calc(100vh - 56px); }
+.sidebar a { color: #d7dded; display: block; padding: .7rem 1rem; border-radius: .65rem; text-decoration: none; }
+.sidebar a:hover, .sidebar a.active { background: #303d61; color: white; }
+.card { border: 0; border-radius: 1rem; box-shadow: 0 8px 26px rgba(27, 38, 70, .07); }
+.metric { font-size: 1.8rem; font-weight: 800; }
+.btn-primary { background: var(--brand); border-color: var(--brand); }
+.page-title { font-weight: 800; letter-spacing: -.035em; }
+.quiz-option { background: white; border: 1px solid #dfe5f0; border-radius: .75rem; padding: .85rem; }
+.quiz-option:has(input:checked) { border-color: var(--brand); background: #f3f3ff; }
+.empty-state { color: var(--muted); padding: 2rem; text-align: center; }
+@media (max-width: 767.98px) { .sidebar { min-height: auto; } }

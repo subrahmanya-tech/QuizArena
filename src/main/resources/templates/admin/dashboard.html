@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<div th:replace="~{fragments/layout :: topbar}"></div>
+<div class="container-fluid"><div class="row">
+  <aside class="col-md-3 col-lg-2 p-0" th:replace="~{fragments/layout :: admin-nav}"></aside>
+  <main class="col-md-9 col-lg-10 p-4 p-lg-5">
+    <div class="d-flex justify-content-between align-items-center mb-4"><div><p class="text-primary fw-bold mb-1">OVERVIEW</p><h1 class="page-title h2">Admin dashboard</h1></div><a class="btn btn-primary" th:href="@{/admin/quizzes/new}">Create quiz</a></div>
+    <div class="row g-3 mb-4">
+      <div class="col-sm-6 col-xl"><div class="card p-3"><div class="text-secondary">Users</div><div class="metric" th:text="${usersCount}">0</div></div></div>
+      <div class="col-sm-6 col-xl"><div class="card p-3"><div class="text-secondary">Quizzes</div><div class="metric" th:text="${quizCount}">0</div></div></div>
+      <div class="col-sm-6 col-xl"><div class="card p-3"><div class="text-secondary">Published</div><div class="metric" th:text="${publishedCount}">0</div></div></div>
+      <div class="col-sm-6 col-xl"><div class="card p-3"><div class="text-secondary">Drafts</div><div class="metric" th:text="${draftCount}">0</div></div></div>
+      <div class="col-sm-6 col-xl"><div class="card p-3"><div class="text-secondary">Closed</div><div class="metric" th:text="${closedCount}">0</div></div></div>
+      <div class="col-sm-6 col-xl"><div class="card p-3"><div class="text-secondary">Attempts</div><div class="metric" th:text="${attemptCount}">0</div></div></div>
+    </div>
+    <section class="card p-4"><div class="d-flex justify-content-between mb-3"><h2 class="h5">Recent quizzes</h2><a th:href="@{/admin/quizzes}">View all</a></div>
+      <div th:if="${#lists.isEmpty(recentQuizzes)}" class="empty-state">No quizzes yet. Create a draft to get started.</div>
+      <div class="table-responsive" th:unless="${#lists.isEmpty(recentQuizzes)}"><table class="table align-middle"><thead><tr><th>Title</th><th>Category</th><th>Status</th><th></th></tr></thead><tbody><tr th:each="quiz : ${recentQuizzes}"><td th:text="${quiz.title}"></td><td th:text="${quiz.category}"></td><td><span class="badge text-bg-secondary" th:text="${quiz.status}"></span></td><td><a th:href="@{/admin/quizzes/{id}/questions(id=${quiz.id})}">Questions</a></td></tr></tbody></table></div>
+    </section>
+    <section class="card p-4 mt-4"><h2 class="h5 mb-3">Recent registrations</h2>
+      <div th:if="${#lists.isEmpty(recentUsers)}" class="empty-state">No users have registered yet.</div>
+      <div class="table-responsive" th:unless="${#lists.isEmpty(recentUsers)}"><table class="table mb-0"><thead><tr><th>Display name</th><th>Username</th><th>Joined</th></tr></thead><tbody><tr th:each="person : ${recentUsers}"><td th:text="${person.displayName}"></td><td th:text="${person.username}"></td><td th:text="${person.createdAt}"></td></tr></tbody></table></div>
+    </section>
+  </main>
+</div></div>
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

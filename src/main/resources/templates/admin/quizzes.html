@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<div th:replace="~{fragments/layout :: topbar}"></div>
+<div class="container-fluid"><div class="row"><aside class="col-md-3 col-lg-2 p-0" th:replace="~{fragments/layout :: admin-nav}"></aside>
+<main class="col-md-9 col-lg-10 p-4 p-lg-5">
+  <div th:replace="~{fragments/layout :: flash}"></div>
+  <div class="d-flex justify-content-between mb-4"><h1 class="page-title h2">Manage quizzes</h1><a class="btn btn-primary" th:href="@{/admin/quizzes/new}">New quiz</a></div>
+  <div class="card p-3 table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Quiz</th><th>Category</th><th>Level</th><th>Status</th><th>Duration</th><th>Actions</th></tr></thead><tbody>
+    <tr th:each="quiz : ${quizzes}"><td><strong th:text="${quiz.title}"></strong><div class="small text-secondary" th:text="|${T(com.quizarena.time.QuizAvailability).toLocalDateTime(quiz.startsAt)} IST|"></div></td><td th:text="${quiz.category}"></td><td th:text="${quiz.difficulty}"></td><td><span class="badge text-bg-secondary" th:text="${quiz.status}"></span></td><td th:text="|${quiz.durationMinutes} min|"></td>
+      <td><div class="d-flex gap-1 flex-wrap"><a th:if="${quiz.status.name() == 'DRAFT'}" class="btn btn-sm btn-outline-primary" th:href="@{/admin/quizzes/{id}/edit(id=${quiz.id})}">Edit</a><a class="btn btn-sm btn-outline-secondary" th:href="@{/admin/quizzes/{id}/questions(id=${quiz.id})}">Questions</a>
+        <form th:if="${quiz.status.name() == 'DRAFT'}" th:action="@{/admin/quizzes/{id}/publish(id=${quiz.id})}" method="post"><button class="btn btn-sm btn-success">Publish</button></form>
+        <form th:if="${quiz.status.name() == 'PUBLISHED'}" th:action="@{/admin/quizzes/{id}/close(id=${quiz.id})}" method="post"><button class="btn btn-sm btn-warning">Close</button></form>
+        <form th:if="${quiz.status.name() == 'PUBLISHED'}" th:action="@{/admin/quizzes/{id}/unpublish(id=${quiz.id})}" method="post"><button class="btn btn-sm btn-outline-secondary">Unpublish</button></form>
+        <form th:action="@{/admin/quizzes/{id}/delete(id=${quiz.id})}" method="post" onsubmit="return confirm('Delete this quiz if it has no attempts?')"><button class="btn btn-sm btn-outline-danger">Delete</button></form>
+      </div></td>
+    </tr><tr th:if="${#lists.isEmpty(quizzes)}"><td colspan="6" class="empty-state">No quizzes created yet.</td></tr>
+  </tbody></table></div>
+</main></div></div>
+</body></html>

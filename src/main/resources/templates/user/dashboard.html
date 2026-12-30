@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<div th:replace="~{fragments/layout :: topbar}"></div>
+<div class="container-fluid"><div class="row"><aside class="col-md-3 col-lg-2 p-0" th:replace="~{fragments/layout :: user-nav}"></aside>
+<main class="col-md-9 col-lg-10 p-4 p-lg-5">
+  <h1 class="page-title h2" th:text="|Welcome, ${user.displayName}|"></h1><p class="text-secondary mb-4">Pick a challenge and climb the leaderboard.</p>
+  <div th:replace="~{fragments/layout :: flash}"></div>
+  <div class="row g-3 mb-4"><div class="col-md-4"><div class="card p-3"><div class="text-secondary">Available quizzes</div><div class="metric" th:text="${#lists.size(available)}">0</div></div></div>
+    <div class="col-md-4"><div class="card p-3"><div class="text-secondary">Attempts used</div><div class="metric" th:text="${attemptedCount}">0</div></div></div>
+    <div class="col-md-4"><div class="card p-3"><div class="text-secondary">Completed</div><div class="metric" th:text="${completedCount}">0</div></div></div></div>
+  <section class="mb-5"><div class="d-flex justify-content-between align-items-center mb-3"><h2 class="h4">Open challenges</h2><a th:href="@{/quizzes}">Explore all</a></div>
+    <div class="row g-3" th:if="${!#lists.isEmpty(available)}"><div class="col-md-6 col-xl-4" th:each="quiz : ${available}"><article class="card h-100 p-4"><span class="badge text-bg-light align-self-start" th:text="${quiz.category}"></span><h3 class="h5 mt-3" th:text="${quiz.title}"></h3><p class="text-secondary flex-grow-1" th:text="${quiz.description}"></p><a class="btn btn-outline-primary" th:href="@{/quizzes/{id}(id=${quiz.id})}">View challenge</a></article></div></div>
+    <div class="empty-state card" th:if="${#lists.isEmpty(available)}">There are no published quizzes right now.</div>
+  </section>
+  <section><h2 class="h4 mb-3">Attempt history</h2><div class="card p-3 table-responsive"><table class="table mb-0"><thead><tr><th>Quiz</th><th>Started</th><th>Status</th><th>Score</th><th></th></tr></thead><tbody>
+    <tr th:each="attempt : ${attempts}"><td th:text="${attempt.quiz.title}"></td><td th:text="${attempt.startedAt}"></td><td th:text="${attempt.status}"></td><td th:text="${attempt.score == null ? '—' : attempt.score + ' / ' + attempt.maxScore}"></td>
+      <td><a th:if="${attempt.status.name() == 'ACTIVE'}" th:href="@{/attempts/{id}(id=${attempt.id})}">Continue</a><a th:if="${attempt.status.name() != 'ACTIVE'}" th:href="@{/attempts/{id}/result(id=${attempt.id})}">Result</a></td></tr>
+    <tr th:if="${#lists.isEmpty(attempts)}"><td colspan="5" class="empty-state">Your attempts will appear here.</td></tr>
+  </tbody></table></div></section>
+</main></div></div>
+</body></html>

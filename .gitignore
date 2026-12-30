@@ -1,0 +1,67 @@
+target/
+build/
+out/
+*.class
+*.jar
+*.war
+
+.env
+.env.*
+!.env.example
+*.log
+.quizarena-*
+
+# Local credentials, certificates, and database artifacts
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*credentials*
+*secrets*
+*.sql.gz
+*.sql.zip
+*.dump
+*.bak
+*.backup
+*.sqlite
+*.sqlite3
+*.db
+
+.idea/
+.vscode/
+.classpath
+.project
+.factorypath
+.settings/
+.springBeans
+.sts4-cache
+.apt_generated/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/

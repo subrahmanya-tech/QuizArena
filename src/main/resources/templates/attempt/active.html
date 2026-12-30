@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<div th:replace="~{fragments/layout :: topbar}"></div>
+<main class="container py-4" style="max-width:980px">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div><p class="text-primary fw-bold mb-1">IN PROGRESS</p><h1 class="page-title h3 mb-0" th:text="${quiz.title}"></h1></div>
+    <div class="badge text-bg-dark fs-5 p-3">Time left <span id="timer">--:--</span></div>
+  </div>
+  <div th:replace="~{fragments/layout :: flash}"></div>
+  <div class="d-flex gap-2 flex-wrap mb-3" id="questionNav">
+    <button class="btn btn-sm btn-primary" type="button" th:each="question,stat : ${questions}" th:text="${stat.count}" th:attr="data-target=${stat.index},aria-label=|Question ${stat.count}|"></button>
+  </div>
+  <section class="card p-4 p-md-5">
+    <article class="question-panel" th:each="question,stat : ${questions}" th:classappend="${stat.index == 0 ? '' : ' d-none'}" th:attr="data-question=${stat.index}">
+      <div class="d-flex justify-content-between text-secondary small mb-3"><span th:text="|Question ${stat.count} of ${#lists.size(questions)}|"></span><span th:text="|${question.marks} points|"></span></div>
+      <h2 class="h4 mb-4" th:text="${question.prompt}"></h2>
+      <form class="answer-form" th:action="@{/attempts/{id}/answers(id=${attempt.id})}" method="post">
+        <input type="hidden" name="questionId" th:value="${question.id}">
+        <label class="quiz-option d-flex align-items-center gap-3 mb-2" th:each="option : ${question.options}">
+          <input class="form-check-input m-0" type="radio" name="optionId" th:value="${option.id}" th:checked="${question.selectedOptionId == option.id}">
+          <span th:text="${option.text}"></span>
+        </label>
+        <span class="save-state small text-secondary" aria-live="polite"></span>
+      </form>
+    </article>
+    <div class="d-flex justify-content-between align-items-center mt-4">
+      <button class="btn btn-outline-secondary" id="previous" type="button">Previous</button>
+      <span class="text-secondary small">Answers save when selected</span>
+      <button class="btn btn-outline-primary" id="next" type="button">Next</button>
+    </div>
+  </section>
+  <form class="text-end mt-3" th:action="@{/attempts/{id}/submit(id=${attempt.id})}" method="post" id="submitForm" onsubmit="return confirm('Submit this quiz now? You cannot change answers after submission.')">
+    <button class="btn btn-primary btn-lg" id="submitQuiz">Submit quiz</button>
+  </form>
+</main>
+<script th:inline="javascript">
+  const deadlineMs = /*[[${attempt.deadlineAt.toEpochMilli()}]]*/ 0;
+  const panels = Array.from(document.querySelectorAll('.question-panel'));
+  const navButtons = Array.from(document.querySelectorAll('#questionNav button'));
+  let current = 0;
+  function show(index) {
+    current = Math.max(0, Math.min(index, panels.length - 1));
+    panels.forEach((panel, i) => panel.classList.toggle('d-none', i !== current));
+    navButtons.forEach((button, i) => button.classList.toggle('btn-primary', i === current));
+    document.getElementById('previous').disabled = current === 0;
+    document.getElementById('next').disabled = current === panels.length - 1;
+  }
+  document.getElementById('previous').addEventListener('click', () => show(current - 1));
+  document.getElementById('next').addEventListener('click', () => show(current + 1));
+  navButtons.forEach((button, index) => button.addEventListener('click', () => show(index)));
+  document.querySelectorAll('.answer-form').forEach(form => form.addEventListener('change', async () => {
+    const state = form.querySelector('.save-state');
+    state.textContent = 'Saving…';
+    try {
+      const body = new URLSearchParams(new FormData(form));
+      const response = await fetch(form.action, { method: 'POST', body, headers: { 'Accept': 'text/html' } });
+      if (response.status === 409) {
+        window.location.assign(/*[[ @{/attempts/{id}/result(id=${attempt.id})} ]]*/ '');
+        return;
+      }
+      if (!response.ok) throw new Error('save');
+      state.textContent = 'Saved';
+      navButtons[Number(form.closest('.question-panel').dataset.question)].classList.add('btn-success');
+    } catch (e) { state.textContent = 'Save failed — please reload and try again.'; }
+  }));
+  let autoSubmitted = false;
+  function tick() {
+    const remaining = Math.max(0, Math.floor((deadlineMs - Date.now()) / 1000));
+    document.getElementById('timer').textContent = String(Math.floor(remaining / 60)).padStart(2, '0') + ':' + String(remaining % 60).padStart(2, '0');
+    if (remaining === 0 && !autoSubmitted) {
+      autoSubmitted = true;
+      document.getElementById('submitForm').submit();
+    }
+  }
+  show(0); tick(); setInterval(tick, 1000);
+</script>
+</body></html>

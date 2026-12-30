@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<main class="container min-vh-100 d-flex align-items-center justify-content-center">
+  <div class="card p-4 p-md-5 w-100" style="max-width:460px">
+    <div class="text-center mb-4"><div class="text-primary fw-bold">QUIZARENA</div><h1 class="page-title h2 mt-2">Welcome back</h1><p class="text-secondary">Sign in to enter the arena.</p></div>
+    <div th:if="${param.error}" class="alert alert-danger">Sign-in failed. Check your username/email and password.</div>
+    <div th:if="${param.logout}" class="alert alert-info">You have signed out.</div>
+    <div th:if="${registered}" class="alert alert-success">Account created. You can now sign in.</div>
+    <form th:action="@{/auth/login}" method="post">
+      <label class="form-label" for="identity">Username or email</label>
+      <input class="form-control mb-3" id="identity" name="identity" autocomplete="username" required>
+      <label class="form-label" for="password">Password</label>
+      <input class="form-control mb-4" id="password" name="password" type="password" autocomplete="current-password" required>
+      <button class="btn btn-primary w-100">Sign in</button>
+    </form>
+    <p class="text-center mt-4 mb-0">New here? <a th:href="@{/auth/register}">Create an account</a></p>
+  </div>
+</main>
+</body>
+</html>

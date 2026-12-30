@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<div th:replace="~{fragments/layout :: topbar}"></div>
+<div class="container-fluid"><div class="row">
+  <aside class="col-md-3 col-lg-2 p-0" th:replace="~{fragments/layout :: admin-nav}"></aside>
+  <main class="col-md-9 col-lg-10 p-4 p-lg-5">
+    <h1 class="page-title h2 mb-4">Manage participants</h1>
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <form class="card p-3 row g-2 flex-row mb-3" th:action="@{/admin/participants}" method="get">
+      <div class="col-md-10"><label class="visually-hidden" for="participant-search">Search participants</label><input id="participant-search" class="form-control" name="search" placeholder="Name, username, or email" th:value="${search}"></div>
+      <div class="col-md-2"><button class="btn btn-primary w-100">Search</button></div>
+    </form>
+    <div class="card p-3 table-responsive"><table class="table align-middle mb-0">
+      <thead><tr><th>Participant</th><th>Username</th><th>Email</th><th>Status</th><th>Joined</th><th>Action</th></tr></thead>
+      <tbody>
+      <tr th:each="participant : ${participants}">
+        <td th:text="${participant.displayName}"></td><td th:text="${participant.username}"></td><td th:text="${participant.email}"></td>
+        <td><span class="badge" th:classappend="${participant.enabled ? ' text-bg-success' : ' text-bg-secondary'}" th:text="${participant.enabled ? 'Enabled' : 'Disabled'}"></span></td>
+        <td th:text="${participant.createdAt}"></td>
+        <td><form th:action="@{/admin/participants/{id}/status(id=${participant.id})}" method="post">
+          <input type="hidden" name="enabled" th:value="${!participant.enabled}">
+          <button class="btn btn-sm" th:classappend="${participant.enabled ? ' btn-outline-danger' : ' btn-outline-success'}"
+                  th:text="${participant.enabled ? 'Disable' : 'Enable'}"></button>
+        </form></td>
+      </tr>
+      <tr th:if="${#lists.isEmpty(participants)}"><td colspan="6" class="empty-state">No participants match this search.</td></tr>
+      </tbody>
+    </table></div>
+  </main>
+</div></div>
+</body>
+</html>

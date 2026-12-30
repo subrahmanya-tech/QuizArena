@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head><body>
+<div th:replace="~{fragments/layout :: topbar}"></div><main class="container py-5">
+<div th:replace="~{fragments/layout :: flash}"></div>
+<p class="text-primary fw-bold mb-1">THE ARENA</p><h1 class="page-title h2 mb-4">Explore quizzes</h1>
+<form class="card p-3 mb-4 row g-2 flex-row" th:action="@{/quizzes}" method="get"><div class="col-md-4"><input class="form-control" name="search" placeholder="Search quiz title" th:value="${search}"></div><div class="col-md-4"><input class="form-control" name="category" placeholder="Filter by category" th:value="${category}"></div><div class="col-md-2"><select class="form-select" name="difficulty"><option value="">All levels</option><option th:each="level : ${difficulties}" th:value="${level}" th:text="${level}" th:selected="${level == difficulty}"></option></select></div><div class="col-md-2"><button class="btn btn-primary w-100">Search</button></div></form>
+<div class="row g-3" th:if="${!#lists.isEmpty(quizzes)}"><div class="col-md-6 col-lg-4" th:each="quiz : ${quizzes}"><article class="card p-4 h-100"><div class="d-flex justify-content-between"><span class="badge text-bg-light" th:text="${quiz.category}"></span><span class="small text-secondary" th:text="${quiz.difficulty}"></span></div><h2 class="h5 mt-3" th:text="${quiz.title}"></h2><p class="text-secondary flex-grow-1" th:text="${quiz.description}"></p><div class="small text-secondary mb-3" th:text="|${quiz.durationMinutes} min · Starts ${T(com.quizarena.time.QuizAvailability).toLocalDateTime(quiz.startsAt)} IST|"></div><a class="btn btn-outline-primary" th:href="@{/quizzes/{id}(id=${quiz.id})}">Details</a></article></div></div>
+<div class="empty-state card" th:if="${#lists.isEmpty(quizzes)}">No quizzes match your search.</div>
+</main></body></html>

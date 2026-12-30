@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<main class="container py-5">
+  <div class="card p-4 p-md-5 mx-auto" style="max-width:620px">
+    <div class="text-center mb-4"><div class="text-primary fw-bold">QUIZARENA</div><h1 class="page-title h2 mt-2">Join the arena</h1></div>
+    <div th:if="${formError}" class="alert alert-danger" th:text="${formError}"></div>
+    <form th:action="@{/auth/register}" th:object="${registration}" method="post">
+      <div class="mb-3"><label class="form-label">Username</label><input class="form-control" th:field="*{username}" required><div class="text-danger small" th:errors="*{username}"></div></div>
+      <div class="mb-3"><label class="form-label">Email</label><input class="form-control" type="email" th:field="*{email}" required><div class="text-danger small" th:errors="*{email}"></div></div>
+      <div class="mb-3"><label class="form-label">Display name</label><input class="form-control" th:field="*{displayName}" required><div class="text-danger small" th:errors="*{displayName}"></div></div>
+      <div class="row"><div class="col-md-6 mb-3"><label class="form-label">Password</label><input class="form-control" type="password" th:field="*{password}" minlength="10" required><div class="text-danger small" th:errors="*{password}"></div></div>
+        <div class="col-md-6 mb-3"><label class="form-label">Confirm password</label><input class="form-control" type="password" th:field="*{confirmPassword}" required><div class="text-danger small" th:errors="*{passwordConfirmed}"></div></div></div>
+      <button class="btn btn-primary w-100">Create USER account</button>
+    </form>
+    <p class="text-center mt-3 mb-0"><a th:href="@{/auth/login}">Back to sign in</a></p>
+  </div>
+</main>
+</body>
+</html>

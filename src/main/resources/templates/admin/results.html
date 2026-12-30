@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body><div th:replace="~{fragments/layout :: topbar}"></div>
+<main class="container py-5"><h1 class="page-title h2 mb-4">Participants &amp; results</h1>
+<div th:replace="~{fragments/layout :: flash}"></div>
+<form class="card p-3 row g-2 flex-row mb-3" th:action="@{/admin/results}" method="get">
+  <div class="col-md-5"><input class="form-control" name="search" placeholder="Participant or quiz" th:value="${search}"></div>
+  <div class="col-md-3"><select class="form-select" name="status"><option value="">All statuses</option><option th:each="value : ${statuses}" th:value="${value}" th:text="${value}" th:selected="${value == selectedStatus}"></option></select></div>
+  <div class="col-md-3"><select class="form-select" name="quizId"><option value="">All quizzes</option><option th:each="quiz : ${quizzes}" th:value="${quiz.id}" th:text="${quiz.title}" th:selected="${quiz.id == selectedQuizId}"></option></select></div>
+  <div class="col-md-1"><button class="btn btn-primary w-100">Filter</button></div>
+</form>
+<div class="card p-3 mb-3"><span class="text-secondary">Average score among matching completed attempts</span><strong th:text="${averageScore == null ? 'No completed results' : #numbers.formatDecimal(averageScore, 1, 2)}"></strong></div>
+<div class="card p-3 table-responsive"><table class="table align-middle"><thead><tr><th>Participant</th><th>Quiz</th><th>Status</th><th>Score</th><th>Time</th><th>Submitted</th><th></th></tr></thead><tbody>
+<tr th:each="attempt : ${attempts}"><td th:text="${attempt.user.displayName}"></td><td th:text="${attempt.quiz.title}"></td><td th:text="${attempt.status}"></td>
+<td th:text="${attempt.score == null ? '—' : attempt.score + ' / ' + attempt.maxScore}"></td><td th:text="${attempt.completionSeconds == null ? '—' : attempt.completionSeconds + ' sec'}"></td><td th:text="${attempt.submittedAt == null ? '—' : attempt.submittedAt}"></td><td><a th:if="${attempt.status.name() != 'ACTIVE'}" th:href="@{/admin/attempts/{id}(id=${attempt.id})}">Details</a></td></tr>
+<tr th:if="${#lists.isEmpty(attempts)}"><td colspan="7" class="empty-state">No quiz attempts yet.</td></tr>
+</tbody></table></div></main></body></html>

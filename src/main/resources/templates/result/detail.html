@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head><body>
+<div th:replace="~{fragments/layout :: topbar}"></div><main class="container py-5" style="max-width:1000px">
+<p class="text-primary fw-bold mb-1">RESULT</p><h1 class="page-title h2" th:text="${result.quizTitle}"></h1>
+<section class="card p-4 my-4"><div class="row text-center g-3">
+<div class="col-6 col-md"><div class="text-secondary">Score</div><div class="metric" th:text="|${result.score} / ${result.maxScore}|"></div></div>
+<div class="col-6 col-md"><div class="text-secondary">Percentage</div><div class="metric" th:text="|${#numbers.formatDecimal(result.percentage(), 1, 1)}%|"></div></div>
+<div class="col-4 col-md"><div class="text-secondary">Correct</div><div class="metric text-success" th:text="${result.correct}"></div></div>
+<div class="col-4 col-md"><div class="text-secondary">Incorrect</div><div class="metric text-danger" th:text="${result.incorrect}"></div></div>
+<div class="col-4 col-md"><div class="text-secondary">Unanswered</div><div class="metric" th:text="${result.unanswered}"></div></div>
+<div class="col-4 col-md"><div class="text-secondary">Rank</div><div class="metric" th:text="|#${result.rank}|"></div></div>
+<div class="col-12"><span class="text-secondary">Completion time:</span> <strong th:text="|${result.completionSeconds} seconds|"></strong></div>
+</div></section>
+<h2 class="h4 mb-3">Answer review</h2><article class="card p-4 mb-3" th:each="answer,stat : ${result.answers}">
+<h3 class="h6" th:text="|${stat.count}. ${answer.prompt}|"></h3><div th:class="${answer.correct ? 'text-success' : 'text-danger'}" th:text="|Your answer: ${answer.selectedText}|"></div><div class="text-secondary" th:text="|Correct answer: ${answer.correctText}|"></div>
+</article>
+<a class="btn btn-primary" th:href="@{/leaderboard/{id}(id=${result.quizId})}">Leaderboard</a>
+<a class="btn btn-outline-secondary" th:if="${isAdmin}" th:href="@{/admin/dashboard}">Dashboard</a>
+<a class="btn btn-outline-secondary" th:unless="${isAdmin}" th:href="@{/user/dashboard}">Dashboard</a>
+</main></body></html>

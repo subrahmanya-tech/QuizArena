@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head}"></head><body>
+<div th:replace="~{fragments/layout :: topbar}"></div><main class="container py-5" style="max-width:900px">
+<a th:href="@{/quizzes}">← Explore quizzes</a><div th:replace="~{fragments/layout :: flash}"></div>
+<section class="card p-4 p-lg-5 mt-3"><div class="d-flex gap-2"><span class="badge text-bg-light" th:text="${quiz.category}"></span><span class="badge text-bg-primary" th:text="${quiz.difficulty}"></span></div>
+<h1 class="page-title mt-3" th:text="${quiz.title}"></h1><p class="text-secondary fs-5" th:text="${quiz.description}"></p>
+<div class="row g-3 my-3"><div class="col-sm-4"><div class="p-3 bg-light rounded"><strong th:text="${quiz.durationMinutes}"></strong> minutes</div></div><div class="col-sm-4"><div class="p-3 bg-light rounded"><strong th:text="${questionCount}"></strong> questions</div></div><div class="col-sm-4"><div class="p-3 bg-light rounded"><strong th:text="${#aggregates.sum(questions.![marks])}"></strong> total marks</div></div></div>
+<p class="small text-secondary" th:text="|Available ${T(com.quizarena.time.QuizAvailability).toLocalDateTime(quiz.startsAt)} – ${T(com.quizarena.time.QuizAvailability).toLocalDateTime(quiz.endsAt)} IST|"></p>
+<div class="alert alert-info"><strong>Before you begin</strong><ul class="mb-0 mt-2"><li>You have one attempt for this quiz.</li><li>Your answers are saved as you go.</li><li>The server deadline is authoritative; submit before time expires.</li></ul></div>
+<div class="d-flex gap-2"><form sec:authorize="hasRole('USER')" th:action="@{/attempts/start/{id}(id=${quiz.id})}" method="post"><button class="btn btn-primary btn-lg" th:disabled="${!available}">Start quiz</button></form><div sec:authorize="hasRole('ADMIN')" class="text-secondary align-self-center">Administrators can view quizzes but cannot participate.</div><a class="btn btn-outline-secondary btn-lg" th:href="@{/leaderboard/{id}(id=${quiz.id})}">Leaderboard</a></div>
+</section></main></body></html>

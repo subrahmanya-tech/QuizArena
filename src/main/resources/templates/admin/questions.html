@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<div th:replace="~{fragments/layout :: topbar}"></div>
+<main class="container py-4">
+  <div th:replace="~{fragments/layout :: flash}"></div>
+  <a th:href="@{/admin/quizzes}" class="text-decoration-none">← Quizzes</a>
+  <h1 class="page-title h2 mt-3" th:text="${quiz.title}"></h1><p class="text-secondary">Draft quiz questions. Every question needs four options and one correct answer before publishing.</p>
+  <div class="row g-4"><section class="col-lg-7">
+    <article class="card p-4 mb-3" th:each="item : ${questionViews}">
+      <div class="d-flex justify-content-between"><h2 class="h5" th:text="|${item.question.position}. ${item.question.prompt}|"></h2>
+        <form th:if="${editable}" th:action="@{/admin/questions/{id}/delete(id=${item.question.id})}" method="post" onsubmit="return confirm('Delete this question?')"><button class="btn btn-sm btn-outline-danger">Delete</button></form></div>
+      <div class="small text-secondary mb-2" th:text="|${item.question.marks} points|"></div>
+      <a th:if="${editable}" class="btn btn-sm btn-outline-primary mb-2 align-self-start" th:href="@{/admin/questions/{id}/edit(id=${item.question.id})}">Edit</a>
+      <ol><li th:each="option : ${item.options}"><span th:text="${option.text}"></span><strong th:if="${option.correct}" class="text-success"> · Correct</strong></li></ol>
+    </article>
+    <div class="empty-state card" th:if="${#lists.isEmpty(questionViews)}">No questions added. Add questions before publishing.</div>
+  </section>
+  <section class="col-lg-5"><div class="card p-4" th:if="${editable}"><h2 class="h5 mb-3">Add question</h2>
+    <form th:action="@{/admin/quizzes/{id}/questions(id=${quiz.id})}" th:object="${form}" method="post">
+      <label class="form-label">Prompt</label><textarea class="form-control mb-2" th:field="*{prompt}" required></textarea><div class="text-danger small" th:errors="*{prompt}"></div>
+      <div class="row g-2 mb-3"><div class="col"><label class="form-label">Marks</label><input class="form-control" type="number" min="1" th:field="*{marks}"><div class="text-danger small" th:errors="*{marks}"></div></div><div class="col"><label class="form-label">Position</label><input class="form-control" type="number" min="1" th:field="*{position}"><div class="text-danger small" th:errors="*{position}"></div></div></div>
+      <label class="form-label">Four options</label>
+      <div class="input-group mb-2" th:each="idx : ${#numbers.sequence(0,3)}"><div class="input-group-text"><input type="radio" name="correctPosition" th:value="${idx + 1}" required aria-label="Correct option"></div><input class="form-control" th:field="*{options[__${idx}__]}" th:placeholder="|Option ${idx + 1}|" required></div>
+      <div class="text-danger small" th:errors="*{options}"></div><div class="text-danger small" th:errors="*{correctPosition}"></div>
+      <button class="btn btn-primary w-100 mt-2">Add question</button>
+    </form>
+  </div><div class="alert alert-info" th:unless="${editable}">Questions are locked because this quiz is not a draft.</div></section></div>
+</main>
+</body></html>

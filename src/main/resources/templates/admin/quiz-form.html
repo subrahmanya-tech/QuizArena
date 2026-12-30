@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<div th:replace="~{fragments/layout :: topbar}"></div>
+<main class="container py-5" style="max-width:900px">
+  <a th:href="@{/admin/quizzes}" class="text-decoration-none">← All quizzes</a>
+  <section class="card p-4 p-lg-5 mt-3"><h1 class="page-title h2 mb-4" th:text="${quizId == null ? 'Create a quiz draft' : 'Edit quiz'}"></h1>
+    <div th:if="${formError}" class="alert alert-danger" th:text="${formError}"></div>
+    <form th:action="${action}" th:object="${form}" method="post">
+      <div class="mb-3"><label class="form-label">Title</label><input class="form-control" th:field="*{title}" required><div class="text-danger" th:errors="*{title}"></div></div>
+      <div class="mb-3"><label class="form-label">Description</label><textarea class="form-control" rows="3" th:field="*{description}" required></textarea><div class="text-danger" th:errors="*{description}"></div></div>
+      <div class="row g-3"><div class="col-md-6"><label class="form-label">Category</label><input class="form-control" th:field="*{category}" required><div class="text-danger small" th:errors="*{category}"></div></div>
+        <div class="col-md-6"><label class="form-label">Difficulty</label><select class="form-select" th:field="*{difficulty}" required><option value="">Choose level</option><option th:each="level : ${T(com.quizarena.model.Difficulty).values()}" th:value="${level}" th:text="${level}"></option></select><div class="text-danger small" th:errors="*{difficulty}"></div></div>
+        <div class="col-md-4"><label class="form-label">Duration (minutes)</label><input class="form-control" type="number" min="1" max="300" th:field="*{durationMinutes}"><div class="text-danger small" th:errors="*{durationMinutes}"></div></div>
+        <div class="col-md-4"><label class="form-label">Starts at (Asia/Kolkata)</label><input class="form-control" type="datetime-local" th:field="*{startsAt}" required><div class="text-danger small" th:errors="*{startsAt}"></div></div>
+        <div class="col-md-4"><label class="form-label">Ends at (Asia/Kolkata)</label><input class="form-control" type="datetime-local" th:field="*{endsAt}" required><div class="text-danger small" th:errors="*{endsAt}"></div></div>
+      </div><button class="btn btn-primary mt-4">Save draft</button>
+    </form>
+  </section>
+</main>
+</body></html>
