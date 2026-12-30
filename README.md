@@ -2,6 +2,21 @@
 
 QuizArena is a server-rendered online quiz competition platform built with Java 17, Spring Boot, Thymeleaf, Spring Security, JPA, MySQL, and Flyway. It supports administrator-managed quizzes and participant attempts with server-side scoring.
 
+
+## Screenshots
+
+### Admin Dashboard
+
+![QuizArena Admin Dashboard](screenshots/ADMIN_PAGE.png)
+
+### Backend Code Structure
+
+![QuizArena Backend Code](screenshots/Backend_Code.png)
+
+### User Dashboard
+
+![QuizArena User Dashboard](screenshots/User_Page.png)
+
 ## Implemented features
 
 - Session-based authentication with BCrypt password hashing, CSRF protection, role-based ADMIN and USER access, and public USER registration.
@@ -9,6 +24,7 @@ QuizArena is a server-rendered online quiz competition platform built with Java 
 - ADMIN workflows for creating and editing draft quizzes, managing questions and four answer choices, publishing/unpublishing/closing quizzes, managing participant account availability, and reviewing/filtering results.
 - Asia/Kolkata quiz availability input and display, with UTC `Instant` persistence/comparison and a consistent opening-inclusive, closing-exclusive window.
 - USER quiz browsing, one attempt per quiz, saved answers, server-enforced deadlines and scoring, attempt history, results, and leaderboards.
+- Site-wide light/dark mode toggle with the preference saved in the browser.
 - Flyway-managed MySQL schema with Hibernate schema validation; database cleaning is disabled.
 
 ## Project structure
